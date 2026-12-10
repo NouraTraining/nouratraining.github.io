@@ -1,4 +1,4 @@
-/* Noura: menu, video dell'apertura, biografie del team, prenotazione su WhatsApp. Niente librerie, niente cookie.
+/* Noura: menu, video dell'insegna, biografie del team, prenotazione su WhatsApp. Niente librerie, niente cookie.
    Senza JavaScript il sito resta completo: il menu è un <details>, le biografie sono intere,
    il modulo apre comunque WhatsApp con un messaggio di base. */
 (() => {
@@ -17,11 +17,11 @@
     });
   }
 
-  /* ---------- video dell'apertura: da tablet in su, senza «riduci movimento» né risparmio dati ---------- */
+  /* ---------- video dell'insegna: da tablet in su, senza «riduci movimento» né risparmio dati ---------- */
   const media = document.querySelector('[data-media]');
   const video = media && media.querySelector('[data-video]');
   if (video) {
-    const pausa = media.querySelector('[data-pausa]');
+    const pausa = document.querySelector('[data-pausa]');
     const risparmio = navigator.connection && navigator.connection.saveData;
     let fermatoDaChi = false;
     const etichetta = () => { pausa.textContent = video.paused ? 'Avvia il video' : 'Ferma il video'; };

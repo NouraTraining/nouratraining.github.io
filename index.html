@@ -98,22 +98,34 @@
 </header>
 <main id="principale">
 
-<section class="apertura" aria-labelledby="t-pagina">
-  <div class="apertura__testo">
-    <h1 id="t-pagina">Personal training uno a uno, in Via Torrebianca 35 a Trieste.</h1>
-    <div class="apertura__lato">
-      <p class="lead">Allenamento, benessere e consapevolezza in un unico spazio dove lavorare sul corpo, ritrovare l’equilibrio e far crescere la tua energia ogni giorno. Si comincia da un checkup di due ore.</p>
+<section class="insegna" aria-labelledby="t-pagina">
+  <div class="insegna__pin">
+    <div class="insegna__media" data-media>
+      <picture>
+        <source media="(max-width: 760px)" srcset="/assets/img/sala-alta-640.webp 640w, /assets/img/sala-alta-960.webp 960w" sizes="100vw" width="640" height="800">
+        <img src="/assets/img/sala-1440.webp" srcset="/assets/img/sala-960.webp 960w, /assets/img/sala-1440.webp 1440w, /assets/img/sala-2000.webp 2000w" sizes="100vw" width="2000" height="1070" alt="La sala di Noura, vuota: volta bianca, pareti grafite, rack neri e la grande finestra ad arco." fetchpriority="high">
+      </picture>
+      <video class="insegna__video" muted loop playsinline preload="none" aria-hidden="true" data-video data-src="/assets/video/sala.mp4"></video>
+    </div>
+    <div class="insegna__marchio" aria-hidden="true"></div>
+    <div class="insegna__testa">
+      <h1 id="t-pagina"><span class="vh">Noura, </span>Personal training uno a uno</h1>
+      <p>Via Torrebianca 35, Trieste</p>
+    </div>
+    <p class="insegna__piede"><a class="btn btn--lime" href="/prenota-check-up/">Prenota il tuo checkup</a></p>
+    <button class="insegna__pausa" type="button" data-pausa hidden>Ferma il video</button>
+  </div>
+</section>
+
+<section class="sezione ingresso" aria-labelledby="t-ingresso">
+  <div class="ingresso__testo">
+    <h2 class="t2" id="t-ingresso">Allenamento, benessere e consapevolezza in un unico spazio.</h2>
+    <div>
+      <p class="lead">Un luogo dove lavorare sul corpo, ritrovare l’equilibrio e far crescere la tua energia ogni giorno. Ogni sessione è uno a uno con il tuo Precision Trainer. Si comincia da un checkup di due ore.</p>
       <p class="azioni-riga"><a class="btn btn--nero" href="/prenota-check-up/">Prenota il tuo checkup</a> <a class="link" href="/metodo/">Il metodo Noura</a></p>
     </div>
   </div>
-  <div class="apertura__media" data-media>
-    <picture>
-      <source media="(max-width: 760px)" srcset="/assets/img/sala-alta-640.webp 640w, /assets/img/sala-alta-960.webp 960w" sizes="100vw" width="640" height="800">
-      <img src="/assets/img/sala-1440.webp" srcset="/assets/img/sala-960.webp 960w, /assets/img/sala-1440.webp 1440w, /assets/img/sala-2000.webp 2000w" sizes="100vw" width="2000" height="1070" alt="La sala di Noura, vuota: volta bianca, pareti grafite, rack neri e la grande finestra ad arco." fetchpriority="high">
-    </picture>
-    <video class="apertura__video" muted loop playsinline preload="none" aria-hidden="true" data-video data-src="/assets/video/sala.mp4"></video>
-    <button class="apertura__pausa" type="button" data-pausa hidden>Ferma il video</button>
-  </div>
+  <figure class="ingresso__foto px"><img src="/assets/img/insegna-vicino-1000.webp" srcset="/assets/img/insegna-vicino-640.webp 640w, /assets/img/insegna-vicino-1000.webp 1000w, /assets/img/insegna-vicino-1600.webp 1600w" sizes="100vw" width="1600" height="1000" alt="L’insegna Noura all’ingresso dello studio, accesa sulla colonna bianca." loading="lazy" decoding="async"></figure>
 </section>
 
 <section class="sezione district" aria-labelledby="t-district">
@@ -183,11 +195,11 @@
     <p class="azioni"><a class="link" href="/struttura/">Guarda la struttura</a></p>
   </div>
   <div class="striscia" tabindex="0" role="region" aria-label="Foto dello studio, scorrevoli">
-    <img src="/assets/img/ingresso-1000.webp" srcset="/assets/img/ingresso-640.webp 640w, /assets/img/ingresso-1000.webp 1000w, /assets/img/ingresso-1400.webp 1400w" sizes="(min-width: 1000px) 40vw, 80vw" width="1400" height="1048" alt="L’ingresso: il banco nero con la scritta welcome, i telai verdi e l’insegna Noura." loading="lazy" decoding="async">
+    <img src="/assets/img/rack-900.webp" srcset="/assets/img/rack-640.webp 640w, /assets/img/rack-900.webp 900w" sizes="(min-width: 1000px) 40vw, 80vw" width="900" height="1012" alt="Il rack e il sacco da boxe davanti alla finestra, con il segno verde sulla vetrata." loading="lazy" decoding="async">
+    <img src="/assets/img/manubri-vicino-1000.webp" srcset="/assets/img/manubri-vicino-640.webp 640w, /assets/img/manubri-vicino-1000.webp 1000w" sizes="(min-width: 1000px) 40vw, 80vw" width="1000" height="917" alt="Le file di manubri sulla rastrelliera, da vicino." loading="lazy" decoding="async">
+    <img src="/assets/img/arco-720.webp" srcset="/assets/img/arco-480.webp 480w, /assets/img/arco-720.webp 720w" sizes="(min-width: 1000px) 40vw, 80vw" width="720" height="1323" alt="La finestra ad arco della sala, con la grata in ferro." loading="lazy" decoding="async">
+    <img src="/assets/img/goniometro-1000.webp" srcset="/assets/img/goniometro-640.webp 640w, /assets/img/goniometro-1000.webp 1000w, /assets/img/goniometro-1600.webp 1600w" sizes="(min-width: 1000px) 40vw, 80vw" width="1600" height="927" alt="Il goniometro sulla parete della sala, da 0 a 180 gradi, e l’ombra di un rack." loading="lazy" decoding="async">
     <img src="/assets/img/sala-grande-1000.webp" srcset="/assets/img/sala-grande-640.webp 640w, /assets/img/sala-grande-1000.webp 1000w, /assets/img/sala-grande-1600.webp 1600w" sizes="(min-width: 1000px) 40vw, 80vw" width="1600" height="1104" alt="La sala training con gli archi bianchi e i telai verdi." loading="lazy" decoding="async">
-    <img src="/assets/img/manubri-1000.webp" srcset="/assets/img/manubri-640.webp 640w, /assets/img/manubri-1000.webp 1000w, /assets/img/manubri-1600.webp 1600w" sizes="(min-width: 1000px) 40vw, 80vw" width="1600" height="1152" alt="La rastrelliera dei manubri e il goniometro dipinto sulla parete." loading="lazy" decoding="async">
-    <img src="/assets/img/tapis-1000.webp" srcset="/assets/img/tapis-640.webp 640w, /assets/img/tapis-1000.webp 1000w" sizes="(min-width: 1000px) 40vw, 80vw" width="1000" height="667" alt="I tapis roulant Technogym davanti alla finestra." loading="lazy" decoding="async">
-    <img src="/assets/img/volta-1000.webp" srcset="/assets/img/volta-640.webp 640w, /assets/img/volta-1000.webp 1000w, /assets/img/volta-1400.webp 1400w" sizes="(min-width: 1000px) 40vw, 80vw" width="1400" height="1050" alt="La sala con la volta: rack, sacco da boxe e le finestre ad arco." loading="lazy" decoding="async">
     <img src="/assets/img/foyer-1000.webp" srcset="/assets/img/foyer-640.webp 640w, /assets/img/foyer-1000.webp 1000w, /assets/img/foyer-1400.webp 1400w" sizes="(min-width: 1000px) 40vw, 80vw" width="1400" height="1050" alt="Il foyer con il tavolo bianco." loading="lazy" decoding="async">
   </div>
 </section>

@@ -126,25 +126,54 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.25; l
 .top__btn { min-height: 44px; padding: 0 20px; }
 .menu { display: none; }
 
-/* ---------- apertura (home) e testa delle pagine ---------- */
-.apertura { padding-top: clamp(48px, 7vw, 112px); }
-.apertura__testo, .testa {
+/* ---------- insegna (apertura della home) ----------
+   Il marchio vero di Noura, in verde, a tutta larghezza come un'insegna. Senza effetti: la sala scurita dietro
+   l'insegna. Con gli effetti: il verde si spegne, le lettere diventano finestre sulla sala e scorrendo ci si entra. */
+.insegna {
+  --marchio: url("../img/logo.svg");
+  --m-w: calc(100% - 2 * var(--gut));      /* larghezza dell'insegna */
+  --m-pos: 55.83% 45%;                     /* punto dentro l'asta destra della U: da lì si entra */
+  position: relative; background: var(--ink); color: var(--bone);
+}
+.insegna__pin {
+  position: relative; height: calc(100svh - var(--top-h)); min-height: 520px; max-height: 1100px;
+  overflow: hidden; background: var(--ink);
+}
+.insegna__media { position: absolute; inset: 0; }
+.insegna__media img, .insegna__video { width: 100%; height: 100%; object-fit: cover; }
+.insegna__media::after { content: ""; position: absolute; inset: 0; background: rgba(21, 23, 22, .58); }
+.insegna__video { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
+.insegna__media.video-pronto .insegna__video { opacity: 1; }
+.insegna__marchio {
+  position: absolute; inset: 0; background: var(--lime);
+  -webkit-mask: var(--marchio) var(--m-pos) / var(--m-w) auto no-repeat;
+  mask: var(--marchio) var(--m-pos) / var(--m-w) auto no-repeat;
+}
+.insegna__testa { position: absolute; left: var(--gut); top: clamp(24px, 4vw, 56px); right: var(--gut); }
+.insegna h1 { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.2; letter-spacing: -.01em; font-weight: 500; }
+.insegna__testa p { margin-top: 4px; color: var(--dim-scuro); font-size: clamp(16px, 1.3vw, 19px); }
+.insegna__piede { position: absolute; left: var(--gut); bottom: clamp(24px, 4vw, 48px); }
+.insegna__piede .btn:hover { background: var(--bone); }
+.insegna :focus-visible { outline-color: var(--lime); }
+.insegna__pausa {
+  position: absolute; right: var(--gut); bottom: clamp(24px, 4vw, 48px);
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--bordo-campo); border-radius: 2px;
+  background: rgba(21, 23, 22, .72); color: var(--bone); font-size: 14px; cursor: pointer;
+}
+.insegna__pausa:hover { border-color: var(--bone); }
+
+/* subito dopo l'insegna: chi siamo in una frase e la foto dell'ingresso */
+.ingresso__testo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap); align-items: end; }
+.ingresso__testo .lead { margin-bottom: 0; }
+.ingresso__foto { margin: clamp(48px, 6vw, 96px) calc(-1 * var(--pad)) 0; }
+.ingresso__foto img { width: 100%; height: min(92vh, 66vw); object-fit: cover; }
+
+/* testa delle altre pagine */
+.testa {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--gap); align-items: end;
-  padding: 0 var(--pad);
+  padding: clamp(56px, 8vw, 128px) var(--pad) clamp(48px, 6vw, 96px);
 }
-.testa { padding-top: clamp(56px, 8vw, 128px); padding-bottom: clamp(48px, 6vw, 96px); }
-.apertura h1 { font-size: clamp(38px, 5vw, 76px); max-width: 16ch; }
-.apertura__lato .lead, .testa__lato .lead { margin-bottom: 28px; color: var(--dim); font-size: 17px; }
-.testa__lato .lead { font-size: clamp(17px, 1.3vw, 19px); }
-.apertura__media { position: relative; margin-top: clamp(40px, 5vw, 80px); overflow: hidden; background: var(--graphite); }
-.apertura__media img { width: 100%; height: min(86vh, 56.25vw); object-fit: cover; }
-.apertura__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
-.apertura__media.video-pronto .apertura__video { opacity: 1; }
-.apertura__pausa {
-  position: absolute; right: var(--pad); bottom: 20px; min-height: 40px; padding: 0 16px;
-  border: 0; border-radius: 2px; background: rgba(21, 23, 22, .82); color: var(--bone); font-size: 14px; cursor: pointer;
-}
-.apertura__pausa:focus-visible { outline-color: var(--lime); }
+.testa__lato .lead { margin-bottom: 28px; color: var(--dim); font-size: clamp(17px, 1.3vw, 19px); }
 
 /* ---------- sezioni ---------- */
 .sezione { padding: var(--sez) var(--pad) 0; }
@@ -219,7 +248,7 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.25; l
   display: flex; gap: 12px; margin: 48px calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 8px;
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin;
 }
-.striscia img { flex: 0 0 auto; width: clamp(280px, 40vw, 620px); aspect-ratio: 4 / 3; object-fit: cover; scroll-snap-align: start; }
+.striscia img { flex: 0 0 auto; height: clamp(300px, 34vw, 520px); width: auto; scroll-snap-align: start; }
 
 /* foto a tutta larghezza sotto la testa di pagina */
 .foto-larga { overflow: hidden; }
@@ -430,11 +459,27 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.25; l
   .persona:hover .persona__foto { transform: scale(1.03); }
 
   @supports (animation-timeline: view()) {
-    /* l'apertura parte dentro i margini e si allarga a tutta pagina scorrendo */
-    .apertura__media { animation: apri linear both; animation-timeline: scroll(root); animation-range: 0 60vh; }
-    .apertura__media img, .apertura__video { animation: avvicina linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
-    @keyframes apri { from { clip-path: inset(0 var(--pad)); } to { clip-path: inset(0 0); } }
-    @keyframes avvicina { from { transform: scale(1.08); } to { transform: scale(1); } }
+    /* l'insegna: resta ferma mentre si scorre; il verde si spegne, le lettere mostrano la sala e ci si entra */
+    .insegna { height: calc(100svh - var(--top-h) + 140vh); }
+    .insegna__pin { position: sticky; top: var(--top-h); max-height: none; }
+    .insegna__media {
+      -webkit-mask: var(--marchio) var(--m-pos) / var(--m-w) auto no-repeat;
+      mask: var(--marchio) var(--m-pos) / var(--m-w) auto no-repeat;
+      animation: entra linear both; animation-timeline: scroll(root); animation-range: 14vh 136vh;
+    }
+    .insegna__media::after { animation: schiarisci linear both; animation-timeline: scroll(root); animation-range: 0 120vh; }
+    .insegna__marchio { animation: spegni linear both; animation-timeline: scroll(root); animation-range: 0 14vh; }
+    .insegna__testa, .insegna__piede { animation: via linear both; animation-timeline: scroll(root); animation-range: 0 30vh; }
+    @keyframes entra {
+      0% { -webkit-mask-size: var(--m-w) auto; mask-size: var(--m-w) auto; }
+      30% { -webkit-mask-size: 260% auto; mask-size: 260% auto; }
+      55% { -webkit-mask-size: 800% auto; mask-size: 800% auto; }
+      80% { -webkit-mask-size: 2400% auto; mask-size: 2400% auto; }
+      100% { -webkit-mask-size: 6000% auto; mask-size: 6000% auto; }
+    }
+    @keyframes schiarisci { from { background-color: rgba(21, 23, 22, .3); } to { background-color: rgba(21, 23, 22, 0); } }
+    @keyframes spegni { to { opacity: 0; } }
+    @keyframes via { to { opacity: 0; visibility: hidden; } }
 
     /* foto che scorrono un po' più lente della pagina */
     .px { overflow: hidden; }
@@ -494,7 +539,7 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.25; l
   .menu__contatti { margin-top: auto; padding-top: 32px; color: var(--dim-scuro); }
   .menu__contatti a { font-size: 17px; border: 0; padding: 4px 0; }
 
-  .apertura__testo, .testa { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .testa, .ingresso__testo { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .tre { grid-template-columns: minmax(0, 1fr); }
   .metodo-home { grid-template-columns: minmax(0, 1fr); }
   .metodo-home__testa { position: static; }
@@ -533,9 +578,11 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.25; l
   .top__btn { padding: 0 14px; }
   .lungo { display: none; }
 
-  .apertura { padding-top: 32px; }
-  .apertura__lato .btn, .testa__lato .btn { width: 100%; }
-  .apertura__media img { height: auto; aspect-ratio: 4 / 5; }
+  .insegna { --m-w: calc(100% - 24px); }
+  .insegna__piede { right: var(--gut); }
+  .insegna__piede .btn { width: 100%; }
+  .testa__lato .btn { width: 100%; }
+  .ingresso__foto img { height: auto; aspect-ratio: 4 / 5; }
   .foto-larga img { height: auto; aspect-ratio: 4 / 3; }
   .azioni-riga { gap: 16px; }
   .servizi-indice a { padding: 14px 0; }
