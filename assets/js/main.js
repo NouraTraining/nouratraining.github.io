@@ -1,4 +1,4 @@
-/* Noura: menu, video dell'insegna, biografie del team, prenotazione su WhatsApp. Niente librerie, niente cookie.
+/* Noura: menu, video, biografie del team, prenotazione su WhatsApp. Niente librerie, niente cookie.
    Senza JavaScript il sito resta completo: il menu è un <details>, le biografie sono intere,
    il modulo apre comunque WhatsApp con un messaggio di base. */
 (() => {
@@ -17,29 +17,29 @@
     });
   }
 
-  /* ---------- video dell'insegna: da tablet in su, senza «riduci movimento» né risparmio dati ---------- */
-  const media = document.querySelector('[data-media]');
-  const video = media && media.querySelector('[data-video]');
-  if (video) {
-    const pausa = document.querySelector('[data-pausa]');
-    const risparmio = navigator.connection && navigator.connection.saveData;
-    let fermatoDaChi = false;
-    const etichetta = () => { pausa.textContent = video.paused ? 'Avvia il video' : 'Ferma il video'; };
-    const avvia = () => {
-      if (!video.src) video.src = video.dataset.src;
-      video.play().catch(() => {});
-    };
-    if (!risparmio && matchMedia('(min-width: 761px)').matches && !menoMovimento.matches) {
-      video.addEventListener('playing', () => { media.classList.add('video-pronto'); pausa.hidden = false; etichetta(); });
+  /* ---------- video (la sala dietro l'insegna, l'ingresso): da tablet in su, senza «riduci movimento»
+     né risparmio dati. Ognuno ha il suo pulsante e si ferma quando esce dallo schermo. ---------- */
+  const risparmio = navigator.connection && navigator.connection.saveData;
+  if (!risparmio && matchMedia('(min-width: 761px)').matches && !menoMovimento.matches) {
+    document.querySelectorAll('[data-video]').forEach((video) => {
+      const media = video.parentElement;
+      const box = video.closest('[data-video-box]') || media;
+      const pausa = box.querySelector('[data-pausa]');
+      let fermatoDaChi = false;
+      const etichetta = () => { if (pausa) pausa.textContent = video.paused ? 'Avvia il video' : 'Ferma il video'; };
+      const avvia = () => {
+        if (!video.src) video.src = video.dataset.src;
+        video.play().catch(() => {});
+      };
+      video.addEventListener('playing', () => { media.classList.add('video-pronto'); if (pausa) pausa.hidden = false; etichetta(); });
       video.addEventListener('pause', etichetta);
-      pausa.addEventListener('click', () => {
+      if (pausa) pausa.addEventListener('click', () => {
         if (video.paused) { fermatoDaChi = false; avvia(); } else { fermatoDaChi = true; video.pause(); }
       });
-      // fermo quando non si vede, per non consumare batteria
       new IntersectionObserver(([v]) => {
         if (v.isIntersecting) { if (!fermatoDaChi) avvia(); } else if (!video.paused) video.pause();
-      }, { threshold: 0.15 }).observe(media);
-    }
+      }, { threshold: 0.15 }).observe(box);
+    });
   }
 
   /* ---------- biografie del team: quattro righe, poi «Leggi» ---------- */

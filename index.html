@@ -99,7 +99,7 @@
 <main id="principale">
 
 <section class="insegna" aria-labelledby="t-pagina">
-  <div class="insegna__pin">
+  <div class="insegna__pin" data-video-box>
     <div class="insegna__media" data-media>
       <picture>
         <source media="(max-width: 760px)" srcset="/assets/img/sala-alta-640.webp 640w, /assets/img/sala-alta-960.webp 960w" sizes="100vw" width="640" height="800">
@@ -125,7 +125,13 @@
       <p class="azioni-riga"><a class="btn btn--nero" href="/prenota-check-up/">Prenota il tuo checkup</a> <a class="link" href="/metodo/">Il metodo Noura</a></p>
     </div>
   </div>
-  <figure class="ingresso__foto px"><img src="/assets/img/insegna-vicino-1000.webp" srcset="/assets/img/insegna-vicino-640.webp 640w, /assets/img/insegna-vicino-1000.webp 1000w, /assets/img/insegna-vicino-1600.webp 1600w" sizes="100vw" width="1600" height="1000" alt="L’insegna Noura all’ingresso dello studio, accesa sulla colonna bianca." loading="lazy" decoding="async"></figure>
+  <figure class="ingresso__foto px" data-video-box>
+    <div class="ingresso__media">
+      <img src="/assets/img/insegna-vicino-1000.webp" srcset="/assets/img/insegna-vicino-640.webp 640w, /assets/img/insegna-vicino-1000.webp 1000w, /assets/img/insegna-vicino-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="L’insegna Noura all’ingresso dello studio, accesa sulla colonna bianca." loading="lazy" decoding="async">
+      <video class="ingresso__video" muted loop playsinline preload="none" aria-hidden="true" data-video data-src="/assets/video/ingresso.mp4"></video>
+    </div>
+    <button class="video-pausa" type="button" data-pausa hidden>Ferma il video</button>
+  </figure>
 </section>
 
 <section class="sezione district" aria-labelledby="t-district">

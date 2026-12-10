@@ -165,8 +165,18 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.25; l
 /* subito dopo l'insegna: chi siamo in una frase e la foto dell'ingresso */
 .ingresso__testo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--gap); align-items: end; }
 .ingresso__testo .lead { margin-bottom: 0; }
-.ingresso__foto { margin: clamp(48px, 6vw, 96px) calc(-1 * var(--pad)) 0; }
+.ingresso__foto { position: relative; margin: clamp(48px, 6vw, 96px) calc(-1 * var(--pad)) 0; overflow: hidden; background: var(--ink); }
+.ingresso__media { position: relative; }
 .ingresso__foto img { width: 100%; height: min(92vh, 66vw); object-fit: cover; }
+.ingresso__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s; }
+.ingresso__media.video-pronto .ingresso__video { opacity: 1; }
+.video-pausa {
+  position: absolute; right: var(--pad); bottom: 20px;
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--bordo-campo); border-radius: 2px;
+  background: rgba(21, 23, 22, .72); color: var(--bone); font-size: 14px; cursor: pointer;
+}
+.video-pausa:hover { border-color: var(--bone); }
+.video-pausa:focus-visible { outline-color: var(--lime); }
 
 /* testa delle altre pagine */
 .testa {
@@ -484,6 +494,10 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.25; l
     /* foto che scorrono un po' più lente della pagina */
     .px { overflow: hidden; }
     .px img { animation: px linear both; animation-timeline: view(); }
+    /* il video dell'ingresso avanza già verso l'insegna: parallasse più leggera, perché la A resti dentro */
+    .px .ingresso__media { animation: px-piano linear both; animation-timeline: view(); }
+    .px .ingresso__media img { animation: none; }
+    @keyframes px-piano { from { transform: translateY(-2.5%) scale(1.05); } to { transform: translateY(2.5%) scale(1.05); } }
     @keyframes px { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
 
     /* frase che si riempie leggendo */
